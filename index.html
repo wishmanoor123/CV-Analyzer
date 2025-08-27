@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Resume Analyzer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.12.313/pdf.min.js"></script>
+  <!-- jsPDF for report export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>AI Resume Analyzer</h1>
+
+    <!-- Upload Area -->
+    <div class="upload-area" id="dropZone">
+      <input type="file" id="resumeUpload" accept=".pdf" hidden />
+      <div class="upload-content">
+        <p class="upload-title">Drop your PDF here or <button id="browseBtn" type="button" class="link-btn">browse</button></p>
+        <p class="upload-sub">Only PDF supported in this version.</p>
+      </div>
+    </div>
+    <p id="fileName" class="file-name">No file selected</p>
+
+    <!-- Job Description -->
+    <div class="jd-box">
+      <label for="jobDesc">Paste Job Description</label>
+      <textarea id="jobDesc" placeholder="Paste job description here... e.g. We need a React/Next.js developer with strong JS, HTML/CSS, REST APIs, Git..."></textarea>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button id="analyzeBtn">Analyze Resume</button>
+      <button id="downloadReportBtn" class="secondary">Download Report (PDF)</button>
+    </div>
+
+    <!-- Score Ring -->
+    <div class="score-wrap">
+      <svg class="progress-ring" width="140" height="140">
+        <circle class="progress-ring__bg" stroke-width="10" r="60" cx="70" cy="70"></circle>
+        <circle class="progress-ring__progress" stroke-width="10" r="60" cx="70" cy="70"></circle>
+      </svg>
+      <div class="score-text"><span id="scoreNum">0</span>%</div>
+      <div class="score-label">Skill Match</div>
+    </div>
+
+    <!-- Results -->
+    <div class="result" id="resultBox">
+      <h2>Analysis Result</h2>
+
+      <div class="pill-group">
+        <h3>Matched Skills</h3>
+        <div id="matched" class="pills"></div>
+      </div>
+
+      <div class="pill-group">
+        <h3> Missing Skills (from JD)</h3>
+        <div id="missing" class="pills"></div>
+      </div>
+
+      <div class="weights-note">* Scoring uses weighted skills (core skills have higher weight)</div>
+
+      <details class="preview">
+        <summary>Preview highlighted resume text</summary>
+        <div id="resumePreview" class="preview-box">—</div>
+      </details>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
