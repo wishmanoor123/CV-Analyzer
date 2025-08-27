@@ -39,12 +39,12 @@ Upload your **resume (PDF)** + paste the **job description**, and the tool will:
 
 ---
 
-🖼️ Project Preview
+## 🖼️ **Project Preview**
 
 ![Project Screenshot](livedemo.png)  
 
 ---
 
-📜 License
+## 📜 **License**
 
 This project is open-source and free to use for educational & portfolio purposes.
